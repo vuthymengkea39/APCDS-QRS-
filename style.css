@@ -35,3 +35,35 @@ body.dark .sensor-grid .sensor small,body.dark .sensor em{color:#9aaac0}
 body.dark .modal-head{border-color:#34445e}
 body.dark .modal-head button{color:#aebed4}
 @media(max-width:650px){.theme-toggle{padding:7px 9px;gap:5px}.theme-toggle span:last-child{display:none}.top-meta{gap:7px}}
+/* Authentication controls and Stock List toolbar */
+.auth-area{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.user-label{font-size:9px;font-weight:700;color:#dbe7fb;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.auth-btn{min-height:30px;padding:6px 10px}
+.date-filter{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:9px;white-space:nowrap}
+.date-filter input{min-width:130px}
+.terminal-toolbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+body.dark .user-label{color:#dbe7fb}
+@media(max-width:900px){.auth-area{gap:4px}.user-label{display:none}.auth-btn{padding:6px 8px}}
+@media(max-width:650px){.auth-area .auth-btn{font-size:9px}.date-filter{width:100%;justify-content:space-between}.date-filter input{flex:1}}
+
+/* Dedicated APCDS-QRS login page and user profile menu */
+.login-screen{position:fixed;z-index:200;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 15% 15%,#d9ebff 0,#edf5ff 34%,#f7faff 70%,#e8f1ff 100%);overflow:auto}
+.login-screen.hidden{display:none}
+.login-card{width:min(440px,100%);background:#fff;border:1px solid #dce8fa;border-radius:24px;padding:30px 34px 22px;box-shadow:0 24px 70px rgba(26,73,143,.16);text-align:center;color:#17243a;position:relative}
+.login-logo{width:104px;height:104px;margin:0 auto 14px;border-radius:22px;overflow:hidden;box-shadow:0 9px 25px #1b5fc52b;border:1px solid #d8e7ff}
+.login-logo img{width:100%;height:100%;display:block;object-fit:cover}
+.login-eyebrow{font-size:9px;letter-spacing:2.2px;font-weight:800;color:#3672ce}
+.login-card h1{font:800 28px Manrope,sans-serif;color:#14366f;margin:7px 0 4px;letter-spacing:.5px}
+.login-subtitle{font-size:10px;line-height:1.6;color:#77869c;margin:0 auto 17px;max-width:330px}
+.warehouse-badge{display:flex;align-items:center;justify-content:center;gap:10px;background:#eef5ff;border:1px solid #d8e7ff;border-radius:10px;padding:10px;margin:0 0 18px;color:#275ca9}
+.warehouse-badge span{font-size:9px;font-weight:800;letter-spacing:1px}.warehouse-badge strong{font:800 16px Manrope}.warehouse-badge em{font-style:normal;font-size:8px;font-weight:800;letter-spacing:1px;background:#dbeaff;padding:4px 6px;border-radius:5px}
+.login-field{text-align:left;margin:0 0 13px}.login-field label{display:block;font-size:10px;font-weight:800;color:#435671;margin:0 0 6px}.login-field input{width:100%;height:43px;border:1px solid #d9e2ef;border-radius:9px;padding:0 12px;font:12px 'DM Sans',sans-serif;color:#20334e;outline:none;background:#fff}.login-field input:focus{border-color:#3978dc;box-shadow:0 0 0 3px #3978dc1c}.password-wrap{position:relative}.password-wrap input{padding-right:62px}.password-wrap button{position:absolute;right:7px;top:6px;height:31px;border:0;border-radius:6px;background:#edf4ff;color:#2864bd;font:700 9px 'DM Sans';padding:0 10px;cursor:pointer}
+.remember-row{display:flex;align-items:center;gap:7px;text-align:left;font-size:10px;color:#66758c;margin:2px 0 16px;cursor:pointer}.remember-row input{accent-color:#2864d8}
+.login-submit{width:100%;height:45px;border:0;border-radius:9px;background:linear-gradient(100deg,#2864d8,#174aa8);color:#fff;font:800 12px 'DM Sans';letter-spacing:.3px;box-shadow:0 8px 18px #2864d83a;cursor:pointer}.login-submit:hover{filter:brightness(1.06)}.login-submit span{font-size:17px;margin-left:8px;vertical-align:-1px}
+.login-error{min-height:15px;margin:8px 0 0;color:#c23d45;font-size:10px;text-align:left}
+.demo-credentials{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;text-align:left;background:#f7faff;border:1px dashed #c8d9f3;border-radius:9px;padding:10px 12px;margin-top:9px;font-size:9px;color:#71819a}.demo-credentials>b{grid-column:1/-1;color:#3970c3;letter-spacing:1.2px;font-size:8px}.demo-credentials strong{color:#244d8b}.demo-credentials small{grid-column:1/-1;color:#8b98aa;font-size:8px}
+.login-footer{display:flex;justify-content:space-between;border-top:1px solid #edf1f7;padding-top:13px;margin-top:17px;color:#9aa6b7;font-size:8px;font-weight:700;letter-spacing:.6px}
+body:not(.authenticated)>.topbar,body:not(.authenticated)>.shell,body:not(.authenticated)>.modal-backdrop,body:not(.authenticated)>.toast{visibility:hidden}
+.auth-area{position:relative}.user-profile-btn{display:flex;align-items:center;gap:8px;border:1px solid #ffffff30;background:#ffffff12;color:white;border-radius:10px;padding:5px 9px;cursor:pointer;text-align:left}.user-profile-btn:hover{background:#ffffff20}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#dceaff;color:#2459ad;font-weight:800;font-size:11px}.profile-summary{display:grid;gap:2px}.profile-summary b{font-size:9px;max-width:90px;overflow:hidden;text-overflow:ellipsis}.profile-summary small{font-size:8px;color:#a9bfdf}.profile-caret{font-size:11px;color:#b8c9e2}.profile-dropdown{display:none;position:absolute;right:0;top:calc(100% + 9px);width:155px;padding:5px;background:#fff;border:1px solid #e2e8f2;border-radius:10px;box-shadow:0 12px 32px #0b1a3330;z-index:70}.profile-dropdown.show{display:grid}.profile-dropdown button{border:0;background:transparent;text-align:left;padding:10px;border-radius:7px;color:#31435d;font:600 10px 'DM Sans';cursor:pointer}.profile-dropdown button:hover{background:#edf4ff;color:#245bb5}.profile-detail{text-align:center;padding:5px 0 12px}.profile-avatar-large{width:58px;height:58px;margin:auto;border-radius:50%;display:grid;place-items:center;background:#e5efff;color:#245bb5;font:800 22px Manrope}.profile-detail h3{margin:10px 0 3px;font:800 15px Manrope}.profile-detail>p{margin:0;color:#71819a;font-size:10px}
+body.dark .login-screen{background:radial-gradient(circle at 15% 15%,#1b3760 0,#101c31 45%,#0b1424 100%)}body.dark .login-card{background:#151f30;border-color:#2c405e;color:#e5edf8}body.dark .login-card h1{color:#e5efff}body.dark .login-subtitle,body.dark .login-field label,body.dark .remember-row{color:#a9bad2}body.dark .login-field input{background:#1b2940;border-color:#34445e;color:#e5edf8}body.dark .warehouse-badge,body.dark .demo-credentials{background:#1b2b45;border-color:#385477;color:#c5d8f5}body.dark .demo-credentials strong{color:#e0ebff}body.dark .login-footer{border-color:#2c405e}body.dark .profile-dropdown{background:#17253a;border-color:#34445e}body.dark .profile-dropdown button{color:#d8e4f5}body.dark .profile-dropdown button:hover{background:#263c5d}
+@media(max-width:650px){.login-screen{padding:14px}.login-card{padding:23px 20px 18px;border-radius:18px}.login-logo{width:86px;height:86px}.login-card h1{font-size:25px}.profile-summary{display:none}.user-profile-btn{padding:5px}.profile-caret{display:none}}
